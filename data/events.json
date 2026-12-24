@@ -64,5 +64,27 @@
         "email": "society@example.edu",
         "description": "Present your best project to a panel and get live feedback.",
         "poster": null
+    },
+    {
+        "title": "PHP Workshop",
+        "category": "Workshop",
+        "date": "2027-05-10",
+        "place": "Computer Lab",
+        "seats": 30,
+        "email": "teacher@example.com",
+        "description": "Learn PHP basics",
+        "id": 7,
+        "poster": null
+    },
+    {
+        "title": "Web Development Talk",
+        "category": "Talk",
+        "date": "2027-05-15",
+        "place": "Main Hall",
+        "seats": 100,
+        "email": "speaker@example.com",
+        "description": "Web development discussion",
+        "id": 8,
+        "poster": null
     }
 ]

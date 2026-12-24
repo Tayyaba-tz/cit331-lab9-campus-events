@@ -1,0 +1,4 @@
+title,category,date,place,seats,email,description
+PHP Workshop,Workshop,2027-05-10,Computer Lab,30,teacher@example.com,Learn PHP basics
+Web Development Talk,Talk,2027-05-15,Main Hall,100,speaker@example.com,Web development discussion
+Invalid Event,Unknown,2027-05-20,Room 2,20,teacher@example.com,Invalid category
