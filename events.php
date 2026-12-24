@@ -41,6 +41,7 @@ $messages = [
     "added" => "The event was added.",
     "deleted" => "The event was deleted.",
     "notfound" => "That event does not exist.",
+    "updated" => "Event updated successfully."
 ];
 $flash = $messages[$_GET["msg"] ?? ""] ?? null;
  
@@ -100,7 +101,9 @@ require __DIR__ . "/includes/header.php";
       <td><?= e(formatDate($ev["date"])) ?></td>
       <td><?= e($ev["place"]) ?></td>
       <td><?= (int) $ev["seats"] ?></td>
-      <td><form method="post" action="delete.php" onsubmit="return confirm('Delete this event?');">
+      <td>
+      <a href="edit.php?id=<?= (int) $ev["id"] ?>">Edit</a>  
+      <form method="post" action="delete.php" onsubmit="return confirm('Delete this event?');">
           <input type="hidden" name="id" value="<?= (int) $ev["id"] ?>">
           <button type="submit" class="danger">Delete</button>
         </form></td>
