@@ -41,21 +41,6 @@ The storage test page printed the following results:
 5. What would happen to the data if two visitors saved at the same instant without a lock?
 Both visitors could write to the file at the same time. One visitor's data might overwrite the other visitor's data. This could cause data loss. LOCK_EX helps prevent this problem.
 
- 
-## Task 3: list
-
-| Address | Events shown |
-| category=Workshop | ... |
-| when=upcoming | ... |
-| when=past | ... |
-| q=lab | ... |
-| category=Talk&when=past | ... |
- 
-1. What does `use ($category, $when, $q, $today)` do in the filter function? ...
-2. Why is the date compared as a string ("2027-01-12" < "2027-02-01") and why does this work? ...
-3. Why are the flash messages looked up in an array instead of printed? ...
-4. Which array functions calculate the statistics? ...
-
 ## Task 3: List
 
 | Address | Events shown |
@@ -80,3 +65,20 @@ Flash messages are stored in a whitelist array. This allows only approved messag
 - `array_sum()` calculates the total number of seats.
 - `array_count_values()` counts the events in each category.
 - `count()` calculates the total number of events, upcoming events and categories.
+
+## Task 4: Add
+
+1. What is Post-Redirect-Get and which problem does it solve?
+Post-Redirect-Get is a method in which the form is submitted using POST, then PHP redirects the user to another page using GET. It prevents the form from being submitted again when the user refreshes the page.
+
+2. Which function validated the seats? What does it return for "ten"?
+The `filter_var()` function with `FILTER_VALIDATE_INT` validates the seats. For "ten", it returns `false` because "ten" is not a valid integer.
+
+3. How is the date validated (two checks)?
+First, `DateTimeImmutable::createFromFormat()` checks the date format. Second, the date is formatted again and compared with the original value. Both checks help make sure the date is valid and follows the correct format.
+
+4. What was the message when I changed the category value in DevTools?
+The form showed an error message saying that the category was invalid or not allowed. The server checks the category against the allowed categories, so changing it to "Hacking" is rejected.
+
+5. Where should text be escaped: when it is saved or when it is printed? Why?
+Text should be escaped when it is printed, not when it is saved. This keeps the original data unchanged and prevents harmful HTML or JavaScript from running in the browser.
