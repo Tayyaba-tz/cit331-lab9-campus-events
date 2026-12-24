@@ -32,16 +32,40 @@ if (isset($_GET["id"])) {
 // A list: api/events.php?category=Talk&when=upcoming
 $category = (string) ($_GET["category"] ?? "");
 $when = (string) ($_GET["when"] ?? "all");
+$q = trim((string) ($_GET["q"] ?? ""));
 $today = date("Y-m-d");
-$list = array_filter($events, function (array $ev) use ($category, $when, $today): bool {
-    if ($category !== "" && $ev["category"] !== $category) {
-        return false;
+$list = 
+$list = array_filter(
+    $events,
+    function (array $ev) use ($category, $when, $today, $q): bool {
+
+        if ($category !== "" && $ev["category"] !== $category) {
+            return false;
+        }
+
+        if ($when === "upcoming" && $ev["date"] < $today) {
+            return false;
+        }
+
+        if ($when === "past" && $ev["date"] >= $today) {
+            return false;
+        }
+
+        // Search in title, place and description.
+        if ($q !== "") {
+            $searchText = $ev["title"] . " " .
+                          $ev["place"] . " " .
+                          $ev["description"];
+
+            if (mb_stripos($searchText, $q) === false) {
+                return false;
+            }
+        }
+
+        return true;
     }
-    if ($when === "upcoming" && $ev["date"] < $today) {
-        return false;
-    }
-    return true;
-});
+);
+
 usort($list, fn (array $a, array $b) => $a["date"] <=> $b["date"]);
  
 sendJson(["count" => count($list), "events" => array_values($list)]);
