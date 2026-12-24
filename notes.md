@@ -133,3 +133,18 @@ The two main PHP settings are:
 - `upload_max_filesize`: Sets the maximum size of one uploaded file.
 - `post_max_size`: Sets the maximum size of the complete POST request.
 Both settings are configured in `php.ini`.
+
+## Task 7: attack table
+
+| # | What I did | What happened | Code that stopped it |
+| 1 | Added an event with title `<img src=x onerror=alert(1)>`. | The title appeared as normal text. No alert appeared. | `e()` escapes HTML special characters before displaying user input. |
+| 2 | Opened `events.php?q=<script>alert(1)</script>`. | The search text appeared as normal text in the search box. No script was executed. | `e()` escapes the search value before displaying it. |
+| 3 | Opened `delete.php` directly in the address bar. | The server returned 405 Method Not Allowed. No event was deleted. | The `REQUEST_METHOD` check allows only POST requests. |
+| 4 | Submitted the delete form with `id=abc`. | The application redirected with a "does not exist" message. No event was deleted. | `filter_var()` validates the ID as an integer, and `findEvent()` checks whether the event exists. |
+| 5 | Uploaded an image larger than 1 MB. | The size error message appeared. No event was saved. | The file size check rejects files larger than 1 MB. |
+| 6 | Uploaded a text file renamed to `.png`. | The image validation error appeared. The file was rejected. | `finfo()` and `getimagesize()` check the real file type and image content. |
+| 7 | Opened `data/events.json` and `uploads/` in the browser. | Direct access to the data file was forbidden (403), and directory listing was refused. | `.htaccess` blocks direct access to the data folder and disables directory listing in the uploads folder. |
+| 8 | Opened `api/events.php?id=1%20OR%201=1`. | The API returned a **404 JSON error** because the ID was invalid. | `filter_var()` with `FILTER_VALIDATE_INT` validates the ID before searching for an event. |
+
+### Something I would still improve
+I would add CSRF tokens to forms to prevent unauthorized requests, add a login system to protect admin pages, and use a real database instead of JSON files for better data management and security.
