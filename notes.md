@@ -82,3 +82,29 @@ The form showed an error message saying that the category was invalid or not all
 
 5. Where should text be escaped: when it is saved or when it is printed? Why?
 Text should be escaped when it is printed, not when it is saved. This keeps the original data unchanged and prevents harmful HTML or JavaScript from running in the browser.
+
+## Task 5: Delete and Export
+
+### 1. Status Code Table
+
+| Address | Status Code | What the Page Shows |
+| `events.php` | 200 | The events list page opens normally. |
+| `delete.php` (typed in the address bar) | 405 | A message says: "405 Method Not Allowed: use the Delete button on the events page." |
+| `nonexistent.php` | 404 | The page is not found. |
+| `data/events.json` | 403 | Access is forbidden because direct access to the data folder is blocked. |
+| `export.php` | 200 | The browser downloads the events CSV file. |
+
+### 2. Questions
+
+1. Why must delete use POST?
+Delete must use POST because it changes or removes data. A GET link can be opened automatically by browsers, crawlers, or malicious websites. POST makes accidental deletion less likely.
+
+2. What do the two headers in export.php do?
+- `Content-Type: text/csv; charset=utf-8` tells the browser that the response contains a CSV file.
+- `Content-Disposition: attachment` tells the browser to download the file instead of displaying it as a normal webpage. It also provides the filename.
+
+3. Why does delete.php use basename() before unlink()?
+`basename()` removes directory paths and keeps only the filename. It helps prevent path manipulation, so the script cannot be tricked into deleting files outside the uploads folder.
+
+4. What does fputcsv do for a value that contains a comma?
+`fputcsv()` automatically handles commas and quotation marks. It places the value in the correct CSV format, so Excel reads it as one cell instead of separate columns.
