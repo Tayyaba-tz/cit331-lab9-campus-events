@@ -40,3 +40,43 @@ The storage test page printed the following results:
 
 5. What would happen to the data if two visitors saved at the same instant without a lock?
 Both visitors could write to the file at the same time. One visitor's data might overwrite the other visitor's data. This could cause data loss. LOCK_EX helps prevent this problem.
+
+ 
+## Task 3: list
+
+| Address | Events shown |
+| category=Workshop | ... |
+| when=upcoming | ... |
+| when=past | ... |
+| q=lab | ... |
+| category=Talk&when=past | ... |
+ 
+1. What does `use ($category, $when, $q, $today)` do in the filter function? ...
+2. Why is the date compared as a string ("2027-01-12" < "2027-02-01") and why does this work? ...
+3. Why are the flash messages looked up in an array instead of printed? ...
+4. Which array functions calculate the statistics? ...
+
+## Task 3: List
+
+| Address | Events shown |
+| `category=Workshop` | 2 |
+| `when=upcoming` | 4 |
+| `when=past` | 2 |
+| `q=lab` | 3 |
+| `category=Talk&when=past` | 0 |
+
+1. What does `use ($category, $when, $q, $today)` do in the filter function?
+It allows the anonymous function to access these four variables from outside the function. The function uses them to check and filter the events.
+
+2. Why is the date compared as a string ("2027-01-12" < "2027-02-01") and why does this work?
+Dates are written in `YYYY-MM-DD` format. This format puts the year first, then the month and day. Therefore, PHP can compare dates as strings in the correct order.
+
+3. Why are the flash messages looked up in an array instead of printed?
+Flash messages are stored in a whitelist array. This allows only approved messages to be displayed. It also prevents users from inserting harmful HTML or JavaScript code.
+
+4. Which array functions calculate the statistics?**
+- `array_filter()` filters the upcoming events.
+- `array_column()` gets the seats and categories from the events.
+- `array_sum()` calculates the total number of seats.
+- `array_count_values()` counts the events in each category.
+- `count()` calculates the total number of events, upcoming events and categories.
