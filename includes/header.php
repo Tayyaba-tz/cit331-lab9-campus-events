@@ -7,6 +7,7 @@ $nav = [
     "events.php" => "Events",
     "add.php"    => "Add event",
     "live.html"  => "Live (fetch)",
+    "calendar.php" => "Calendar"
 ];
 ?>
 <!DOCTYPE html>
