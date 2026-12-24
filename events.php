@@ -29,6 +29,38 @@ $shown = array_filter($events, function (array $ev) use ($category, $when, $q, $
     }
     return true;
 });
+
+// Keep the total number of filtered events.
+$totalShown = count($shown);
+
+// Four events on each page.
+$perPage = 4;
+
+// Get the requested page number.
+$page = filter_var(
+    $_GET["page"] ?? 1,
+    FILTER_VALIDATE_INT,
+    ["options" => ["min_range" => 1]]
+);
+
+$page = $page === false ? 1 : $page;
+
+// Calculate total pages.
+$totalPages = max(1, (int) ceil($totalShown / $perPage));
+
+// Prevent a page number beyond the last page.
+$page = min($page, $totalPages);
+
+// Calculate the starting position.
+$offset = ($page - 1) * $perPage;
+
+// Show only four events.
+$shown = array_slice(array_values($shown), $offset, $perPage);
+
+// Preserve the existing filters in pagination links.
+$queryParams = $_GET;
+unset($queryParams["page"]);
+
 usort($shown, fn (array $a, array $b) => $a["date"] <=> $b["date"]);
  
 // Statistics on ALL events
@@ -86,9 +118,11 @@ require __DIR__ . "/includes/header.php";
   <div><button type="submit">Filter</button></div>
 </form>
  
-<p><?= count($shown) ?> of <?= count($events) ?> events shown.
-   <a href="events.php">Clear filters</a> · <a href="add.php">Add an event</a> · <a href="export.php">Download CSV</a></p>
- 
+ <p>
+    <?= count($shown) ?> events on this page.
+    <?= $totalShown ?> matching events in total.
+    <a href="events.php">Clear filters</a> · <a href="add.php">Add an event</a> · <a href="export.php">Download CSV</a>
+</p>
 <table>
   <tr><th>Poster</th><th>Title</th><th>Category</th><th>Date</th><th>Place</th><th>Seats</th><th></th></tr>
   <?php foreach ($shown as $ev): ?>
@@ -113,4 +147,32 @@ require __DIR__ . "/includes/header.php";
     <tr><td colspan="7">No events match your filters.</td></tr>
   <?php endif; ?>
 </table>
+
+
+<div class="pagination">
+
+    <?php if ($page > 1): ?>
+        <?php
+        $queryParams["page"] = $page - 1;
+        ?>
+        <a href="events.php?<?= e(http_build_query($queryParams)) ?>">
+            Previous
+        </a>
+    <?php endif; ?>
+
+    <span>
+        Page <?= $page ?> of <?= $totalPages ?>
+    </span>
+
+    <?php if ($page < $totalPages): ?>
+        <?php
+        $queryParams["page"] = $page + 1;
+        ?>
+        <a href="events.php?<?= e(http_build_query($queryParams)) ?>">
+            Next
+        </a>
+    <?php endif; ?>
+
+</div>
+
 <?php require __DIR__ . "/includes/footer.php"; ?>
