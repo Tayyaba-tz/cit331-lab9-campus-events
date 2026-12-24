@@ -108,3 +108,28 @@ Delete must use POST because it changes or removes data. A GET link can be opene
 
 4. What does fputcsv do for a value that contains a comma?
 `fputcsv()` automatically handles commas and quotation marks. It places the value in the correct CSV format, so Excel reads it as one cell instead of separate columns.
+
+## Task 6: upload
+
+| Test | Result |
+| Normal PNG | Upload successful. The event is saved, and its poster thumbnail appears in the events list. The uploaded image has a random filename. |
+| File over 1 MB | Upload rejected. The message "The poster must be smaller than 1 MB." appears, and no event is saved. |
+| fake.jpg (really text) | Upload rejected. The message "The poster must be a real JPG, PNG or WEBP image." appears because the file is not a real image. |
+| shell.png (really PHP) | Upload rejected. The file is not a valid JPG, PNG or WEBP image. |
+
+### Questions
+
+**1. Why is the real type checked with finfo and not with the file name or the browser's type?
+`finfo` checks the actual content of the uploaded file. The file name and browser type can be changed or faked. Therefore, checking the real type is more secure.
+
+2. Why does the file get a random name?
+A random name prevents filename conflicts and stops users from overwriting existing files. It also avoids trusting the original filename provided by the visitor.
+
+3. What does .htaccess in uploads protect against?
+The `.htaccess` file prevents PHP and other scripts from running inside the uploads folder. It also disables directory listing. This protects the website from dangerous uploaded files.
+
+4. Which PHP settings limit upload size?
+The two main PHP settings are:
+- `upload_max_filesize`: Sets the maximum size of one uploaded file.
+- `post_max_size`: Sets the maximum size of the complete POST request.
+Both settings are configured in `php.ini`.
